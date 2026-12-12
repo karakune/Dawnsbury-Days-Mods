@@ -186,18 +186,21 @@ public static class FamiliarAbilities
 				"You must have a deployable familiar feat.")
 			.WithOnSheet(values =>
 			{
-				if (DeployableFamiliarTag.FindTag(values) is not { } fTag)
-					return;
-				fTag.WithOnFamiliarSpawn(familiar =>
+				values.AtEndOfRecalculationBeforeMorningPreparations += valuesMorning =>
 				{
-					QEffect innate = new QEffect(
-						Feat.ToDisplayName(featName),
-						"[INNATE DESCRIPTION NOT SET]");
-					modifyFamiliarInnate.Invoke(innate);
-					familiar.AddQEffect(innate);
-					onFamiliarSpawn?.Invoke(familiar);
-				});
-				onSheet?.Invoke(values);
+					if (DeployableFamiliarTag.FindTag(valuesMorning) is not { } fTag)
+						return;
+					fTag.WithOnFamiliarSpawn(familiar =>
+					{
+						QEffect innate = new QEffect(
+							Feat.ToDisplayName(featName),
+							"[INNATE DESCRIPTION NOT SET]");
+						modifyFamiliarInnate.Invoke(innate);
+						familiar.AddQEffect(innate);
+						onFamiliarSpawn?.Invoke(familiar);
+					});
+					onSheet?.Invoke(valuesMorning);
+				};
 			});
 		familiarAbility.FeatGroup = featGroup;
 		return familiarAbility;
