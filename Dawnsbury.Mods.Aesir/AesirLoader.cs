@@ -97,6 +97,7 @@ public static class AesirLoader
 				};
 			});
 		
+		ModManager.AddFeat(bloodline);
 		AllFeats.GetFeatByFeatName(FeatName.Sorcerer).Subfeats!.Add(bloodline);	
 	}
 	
